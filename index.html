@@ -3,738 +3,805 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Full-service restoration in Berkeley, CA — furniture, cabinetry, doors, and specialty pieces, three generations of Italian craftsmanship. Real 4.9-star reviews, request a quote online.">
-<title>Gianni Corvasce Restoration</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,440;0,9..144,560;0,9..144,650;1,9..144,500&family=Archivo:wght@400;500;600;700&display=swap">
+<title>Gianni Corvasce Restoration | Furniture Restoration in Berkeley, CA</title>
+<meta name="description" content="Furniture repair, refinishing and restoration by hand at ActivSpace on Seventh Street, Berkeley. Chairs, tables, dressers, cabinets and doors. Call (510) 325-4552.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#16110d">
+<link rel="canonical" href="https://giovanniparra.github.io/Gianni-Corvasce-Restoration/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gianni Corvasce Restoration, Berkeley">
+<meta property="og:description" content="Furniture repair, refinishing and restoration by hand on Seventh Street in Berkeley.">
+<meta property="og:url" content="https://giovanniparra.github.io/Gianni-Corvasce-Restoration/">
+<meta property="og:image" content="https://giovanniparra.github.io/Gianni-Corvasce-Restoration/images/ba-after.webp">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..500&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.19.0/dist/maplibre-gl.css">
 <style>
-  /* ============ TOKENS ============ */
-  /* Deliberately single-theme (light) — a restoration studio's site is a
-     business/trust document, not a mode-switching app, and a dark mode here
-     previously rendered as a muddy brown page. Bright, clean, low-brown. */
-  :root{
-    --cream:      #FCFCF9;
-    --cream-deep: #F0F5EE;
-    --paper:      #FFFFFF;
-    --ink:        #20241E;
-    --ink-soft:   rgba(32,36,30,0.64);
-    --ink-faint:  rgba(32,36,30,0.42);
-    --forest:     #1E7A4C;
-    --forest-deep:#155C39;
-    --forest-tint: rgba(30,122,76,0.09);
-    --walnut:     #A9835A;
-    --walnut-tint: rgba(169,131,90,0.08);
-    --brass:      #C69A2E;
-    --brass-soft: rgba(198,154,46,0.32);
-    --line:       rgba(32,36,30,0.10);
-    --shadow:     0 18px 40px -20px rgba(32,36,30,0.22);
-    --shadow-sm:  0 6px 18px -10px rgba(32,36,30,0.20);
-    --radius:     7px;
-    --radius-lg:  10px;
-    --maxw: 1160px;
-  }
+/* ---------- tokens: black lacquer, bone, walnut and brass, taken from his logo and his black-lacquer dresser ---------- */
+:root{
+  --lacquer:#16110d; --lacquer-2:#211912; --lacquer-line:#3a2e24;
+  --bone:#ece4d4; --bone-2:#e2d8c4; --bone-line:#c9bba1;
+  --walnut:#5a301b; --walnut-2:#6b3a22;
+  --brass:#c9a052; --brass-ink:#6e5016;
+  --dim:#b9ad9b; --ink-soft:#4a3d31;
+  --it-green:#0e7a45; --it-red:#c0392b;
+  --spine:26%;
+  --pad:40px;
+  --serif:'Bodoni Moda', 'Didot', Georgia, serif;
+  --sans:'Libre Franklin', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --noise:none;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='240'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.004 0.09' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.06  0 0 0 0 0.03  0 0 0 1.1 -0.35'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)'/%3E%3C/svg%3E");
+  --brass-sheen:linear-gradient(160deg,#e2c07a 0%,#c9a052 42%,#a98236 100%);
+}
+*{box-sizing:border-box}
+html{color-scheme:dark;overflow-x:clip;scroll-padding-top:84px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--lacquer);color:var(--bone);font:400 18px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+.label{font:600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.num{font-variant-numeric:lining-nums tabular-nums}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
+.on-light :focus-visible,.light :focus-visible{outline-color:var(--walnut)}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--bone);color:var(--lacquer);padding:12px 16px;font-weight:600}
+.skip:focus{top:12px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;} }
+/* grounds: noise is generated in a canvas at load and laid over the ground color */
+.dark{background:var(--noise),var(--lacquer);color:var(--bone)}
+.light{background:var(--noise),var(--bone);color:var(--lacquer)}
+.wood{background:var(--noise),var(--grain),var(--walnut);color:var(--bone)}
+/* wood-grain divider strip between sections */
+.grain-rule{height:14px;background:var(--grain),linear-gradient(180deg,#6b3a22,#4e2916);box-shadow:inset 0 1px 0 rgba(201,160,82,.55),inset 0 -1px 0 rgba(0,0,0,.4)}
+/* lacquer sheen: a faint diagonal highlight on dark grounds */
+.hero.dark,.visit.dark{background:linear-gradient(115deg,rgba(255,240,215,0) 30%,rgba(255,240,215,.035) 46%,rgba(255,240,215,0) 60%),var(--noise),var(--lacquer)}
 
-  body{
-    margin:0;
-    background:var(--cream);
-    color:var(--ink);
-    font-family:'Archivo', system-ui, -apple-system, sans-serif;
-    font-size:18px;
-    line-height:1.65;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:'Fraunces', Georgia, 'Times New Roman', serif;
-    color:var(--ink);
-    margin:0 0 0.5em;
-    text-wrap:balance;
-    font-weight:560;
-    letter-spacing:-0.01em;
-  }
-  p{margin:0 0 1em; max-width:62ch}
-  a{color:inherit}
-  img{max-width:100%;display:block}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 clamp(1.25rem,4vw,2.5rem)}
-  .eyebrow{
-    font-family:'Archivo',sans-serif; font-weight:600; font-size:0.82rem;
-    letter-spacing:0.16em; text-transform:uppercase; color:var(--walnut);
-    display:flex; align-items:center; gap:0.6em; margin-bottom:1em;
-  }
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--brass)}
-  section{padding:clamp(3.5rem,7vw,6.5rem) 0}
-  .section-head{max-width:640px; margin-bottom:clamp(2rem,4vw,3rem)}
-  .section-head h2{font-size:clamp(2.1rem,3.6vw,3.1rem)}
-  .section-head p{color:var(--ink-soft); font-size:1.2rem}
+/* ---------- fixed, context-aware nav: the badge stays, the ink swaps on light sections ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:10px var(--pad);color:var(--bone);background:rgba(22,17,13,0);border-bottom:1px solid transparent;transition:color .25s ease,background-color .25s ease,border-color .25s ease}
+.scrolled .nav{background:rgba(22,17,13,.985);border-bottom-color:var(--lacquer-line)}
+.scrolled.on-light .nav{background:rgba(236,228,212,.985);border-bottom-color:var(--bone-line)}
+.on-light .nav{color:var(--lacquer)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand svg{width:58px;height:46px;flex:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+.brand span{display:flex;flex-direction:column;line-height:1.05}
+.brand b{font:500 19px/1.1 var(--serif);letter-spacing:.01em}
+.brand small{font:600 10.5px/1.5 var(--sans);letter-spacing:.24em;text-transform:uppercase;opacity:.85}
+.nav-right{display:flex;align-items:center;gap:26px}
+.nav-links{display:flex;gap:24px;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;font-size:15px;padding:10px 0;display:inline-block;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 6px)/0 1px no-repeat;transition:background-size .2s ease}
+.nav-links a:hover{background-size:100% 1px}
+.nav-call{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;min-height:44px;background:var(--brass-sheen);color:var(--lacquer);text-decoration:none;font:500 16px/1 var(--serif);letter-spacing:.01em;transition:transform .15s ease,background-color .2s ease}
+.nav-call:hover{background:#d8b066}
+.btn,.callbar .c{background:var(--brass-sheen)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px -8px rgba(0,0,0,.6)}
+.btn:hover{background:#d8b066!important}
+.nav-call:active{transform:scale(.97)}
+.nav-call svg{width:16px;height:16px}
 
-  /* reveal */
-  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in-view{opacity:1; transform:none}
+/* ---------- hero: ghost year off the corner, everything hangs from the spine ---------- */
+.hero{position:relative;min-height:100svh;padding:150px var(--pad) 56px;display:grid;grid-template-columns:var(--spine) minmax(0,1fr) 300px;column-gap:0;align-items:end;overflow:hidden}
+.hero::after,.spine::after,.ba::after,.work::after,.bench::after,.reviews::after,.visit::after{content:"";position:absolute;top:0;bottom:0;left:calc(var(--pad) + (100% - 2*var(--pad))*.26);width:1px;background:var(--brass);opacity:.7}
+.ghost{position:absolute;left:-.05em;top:-.12em;margin:0;font:400 clamp(190px,31vw,450px)/.8 var(--serif);color:var(--lacquer-2);letter-spacing:-.04em;pointer-events:none;user-select:none}
+.hero-note{grid-column:1;grid-row:1;align-self:end;padding-right:36px;text-align:right;color:var(--dim);font-size:14px;line-height:1.5;max-width:300px;justify-self:end;position:relative}
+.hero-note .label{display:block;color:var(--brass);margin-bottom:6px}
+.hero-main{grid-column:2;grid-row:1;padding-left:44px;position:relative;max-width:760px}
+.proof{color:var(--dim);font-size:15px;margin-bottom:26px;display:flex;flex-wrap:wrap;gap:6px 18px}
+.proof b{color:var(--bone);font-weight:600}
+.proof .stars{color:var(--brass);letter-spacing:.12em}
+.hero h1{font-size:clamp(48px,6.1vw,88px);line-height:1.0;font-weight:400;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--brass)}
+.lede{margin-top:26px;max-width:46ch;color:#d9cfbe;font-size:19px}
+.actions{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:14px 26px;background:var(--brass);color:var(--lacquer);font:500 19px/1 var(--serif);text-decoration:none;transition:transform .15s ease,background-color .2s ease}
+.btn:hover{background:#d8b066}
+.btn:active{transform:scale(.97)}
+.btn svg{width:18px;height:18px}
+.textlink{font-size:16px;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.textlink svg{width:16px;height:16px}
 
-  /* buttons */
-  .btn{
-    display:inline-flex; align-items:center; gap:0.55em;
-    padding:0.85rem 1.65rem; border-radius:var(--radius);
-    font-family:'Archivo',sans-serif; font-weight:600; font-size:1.05rem;
-    text-decoration:none; border:1px solid transparent; cursor:pointer;
-    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, opacity .18s ease;
-    white-space:nowrap;
-  }
-  .btn-primary{background:var(--forest); color:var(--cream)}
-  .btn-primary:hover{background:var(--forest-deep); transform:translateY(-2px); box-shadow:var(--shadow-sm)}
-  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
-  .btn-ghost:hover{border-color:var(--walnut); color:var(--walnut)}
-  .btn-sm{padding:0.6rem 1.1rem; font-size:0.95rem}
+/* the hero board: a workshop sign of what he takes in, with a real chair standing on it */
+.board{grid-column:3;grid-row:1;position:relative;align-self:end;margin-left:20px}
+.board figure{margin:0 0 -6px 0;display:flex;justify-content:center;position:relative}
+.board figure.chair3d{perspective:700px;perspective-origin:50% 30%}
+.board figure img{width:190px;height:auto;transform-origin:50% 100%;position:relative;z-index:1;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
+.chair-shadow{position:absolute;left:50%;bottom:4px;width:170px;height:22px;margin-left:-85px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.7),rgba(0,0,0,0));transform-origin:50% 50%}
+.board figcaption{position:absolute;right:-6px;top:22%;max-width:96px;font-size:12.5px;line-height:1.35;color:var(--dim);text-align:left}
+.board-sign{border:1px solid var(--lacquer-line);border-top:2px solid var(--brass);background:rgba(33,25,18,.75);padding:18px 20px 16px}
+.board-sign h2{font:600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+.board-sign ul{list-style:none;margin:0;padding:0}
+.board-sign li{font:400 19px/1.25 var(--serif);padding:7px 0;border-bottom:1px solid var(--lacquer-line)}
+.board-sign li:last-child{border-bottom:0}
+.board-today{margin-top:10px;padding-top:12px;border-top:1px solid var(--lacquer-line);font-size:14px;color:var(--dim)}
+.board-today b{color:var(--bone);font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--dim);margin-right:8px;vertical-align:1px}
+.dot.open{background:#7fbf8e}
 
-  /* ============ NAV ============ */
-  .site-nav{
-    position:sticky; top:0; z-index:80;
-    background:color-mix(in srgb, var(--cream) 92%, transparent);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .site-nav .wrap{display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding-top:0.9rem; padding-bottom:0.9rem}
-  .brand{font-family:'Fraunces',serif; font-weight:560; font-size:1.35rem; text-decoration:none; color:var(--ink); letter-spacing:-0.01em}
-  .brand em{font-style:italic; color:var(--walnut)}
-  .nav-links{display:flex; gap:2rem; list-style:none; margin:0; padding:0}
-  .nav-links a{font-size:1.02rem; text-decoration:none; color:var(--ink-soft); transition:color .15s}
-  .nav-links a:hover{color:var(--forest)}
-  .nav-right{display:flex; align-items:center; gap:1.3rem}
-  .nav-tel{display:flex; align-items:center; gap:0.4em; text-decoration:none; color:var(--ink); font-weight:600; font-size:1.02rem}
-  .nav-tel svg{flex:none}
-  .hamburger{display:none; flex-direction:column; gap:5px; background:none; border:0; cursor:pointer; padding:0.4rem}
-  .hamburger span{width:22px; height:2px; background:var(--ink); border-radius:2px}
-  @media (max-width:900px){
-    .nav-links{position:fixed; inset:64px 0 auto 0; flex-direction:column; background:var(--cream);
-      padding:1.25rem clamp(1.25rem,4vw,2.5rem) 1.75rem; border-bottom:1px solid var(--line);
-      transform:translateY(-130%); transition:transform .25s ease; gap:1rem; box-shadow:var(--shadow-sm)}
-    .nav-links.open{transform:translateY(0)}
-    .nav-right .btn-primary{display:none}
-    .hamburger{display:flex}
-  }
-  @media (max-width:480px){
-    .brand{font-size:1.1rem}
-    .tel-text{display:none}
-    .nav-tel{padding:0.3rem}
-  }
+/* ---------- before / after: the one scroll signature ---------- */
+.ba{position:relative;padding:120px var(--pad);display:grid;grid-template-columns:var(--spine) minmax(0,1fr);overflow:hidden}
+.ba-text{grid-column:1;padding-right:36px;align-self:center;text-align:right}
+.ba-text h2{font-size:clamp(36px,3.6vw,54px);line-height:1.04;font-weight:400}
+.ba-text h2 em{font-style:italic;color:var(--brass)}
+.ba-text p{margin-top:18px;color:var(--dim);font-size:16px}
+.ba-text .label{color:var(--brass);display:block;margin-bottom:14px}
+.ba-stage{grid-column:2;padding-left:44px}
+.ba-frame{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:980px}
+.ba-frame figure{margin:0;position:relative}
+.ba-frame img{width:100%;aspect-ratio:462/425;object-fit:cover;box-shadow:0 0 0 1px rgba(236,228,212,.08)}
+.tag{position:absolute;top:14px;left:14px;background:var(--bone);color:var(--lacquer);padding:6px 11px;font:600 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.ba-text .ba-cap{margin-top:14px;font-size:15px}
+/* animated version (added from JS only when motion is allowed) */
+.ba.is-anim{min-height:100svh;padding-top:96px;padding-bottom:40px;align-items:center}
+.ba.is-anim .ba-frame{display:block;position:relative;aspect-ratio:462/425;width:min(100%, calc((100svh - 190px) * 462 / 425))}
+.ba.is-anim .ba-frame figure{position:absolute;inset:0}
+.ba.is-anim .ba-frame img{height:100%}
+.ba.is-anim .ba-after{clip-path:polygon(0% 0%,0% 0%,-14% 100%,-14% 100%);will-change:clip-path}
+.ba.is-anim .ba-after .tag{left:auto;right:14px}
+.ba-edge{display:none}
+.ba.is-anim .ba-edge{display:block;position:absolute;top:-2%;bottom:-2%;left:0;width:2px;background:var(--brass);transform-origin:50% 100%;pointer-events:none;box-shadow:0 0 18px rgba(201,160,82,.55)}
+.ba-progress{display:none}
+.ba.is-anim .ba-progress{display:block;margin-top:16px;color:var(--dim);font-size:14px}
 
-  /* ============ TEXTURE PLACEHOLDERS (no stock photos used) ============ */
-  .grain{
-    position:relative; overflow:hidden; background:
-      repeating-linear-gradient(100deg, var(--forest-tint) 0px, var(--forest-tint) 1px, transparent 1px, transparent 9px),
-      linear-gradient(150deg, var(--cream-deep), var(--paper) 65%);
-  }
-  .grain::after{
-    content:""; position:absolute; inset:0;
-    background:radial-gradient(120% 90% at 15% 10%, rgba(198,154,46,0.10), transparent 60%);
-  }
-  .placeholder-tag{
-    position:absolute; left:0.9rem; bottom:0.9rem; z-index:2;
-    background:color-mix(in srgb, var(--paper) 88%, transparent);
-    border:1px solid var(--line); color:var(--ink-soft);
-    font-size:0.72rem; padding:0.35rem 0.65rem; border-radius:100px;
-    font-family:'Archivo',sans-serif; letter-spacing:0.02em;
-  }
-  .ph-icon{position:relative; z-index:1; display:flex; align-items:center; justify-content:center; height:100%; color:var(--forest); opacity:0.45}
-  .grain.has-photo{background:var(--paper)}
-  .grain.has-photo::after{display:none}
-  .grain.has-photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1}
-  /* signature editorial tint — used once, on the hero, so it reads as an
-     intentional art-directed moment rather than a texture slapped on
-     every photo */
-  .grain.has-photo.tint::before{
-    content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-    background:
-      repeating-linear-gradient(100deg, rgba(255,255,255,0.05) 0px, rgba(255,255,255,0.05) 1px, transparent 1px, transparent 9px),
-      linear-gradient(150deg, rgba(30,122,76,0.18), rgba(169,131,90,0.07) 55%, rgba(32,36,30,0.10) 100%);
-    mix-blend-mode:multiply;
-  }
+/* ---------- lineage on bone paper: the spine continues in walnut ink ---------- */
+.spine{position:relative;padding:110px var(--pad) 40px}
+.light::after{background:var(--walnut-2)!important;opacity:.5!important}
+.intro{display:grid;grid-template-columns:var(--spine) minmax(0,1fr);margin-bottom:40px}
+.intro .label{grid-column:1;text-align:right;padding-right:36px;padding-top:12px;color:var(--brass-ink)}
+.intro h2{grid-column:2;padding-left:44px;font-size:clamp(40px,4.6vw,68px);line-height:1.02;font-weight:400;max-width:16ch}
+.intro h2 em{font-style:italic}
+.ev{display:grid;grid-template-columns:var(--spine) minmax(0,1fr);padding:26px 0 54px;position:relative}
+.ev .y{grid-column:1;text-align:right;padding-right:36px;font:400 clamp(52px,5vw,76px)/.9 var(--serif);margin:0;color:var(--walnut-2)}
+.ev .y small{display:block;margin-top:12px;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.ev .b{grid-column:2;padding-left:44px;max-width:680px;position:relative}
+.ev .b::before{content:"";position:absolute;left:-8px;top:20px;width:15px;height:15px;border-radius:50%;background:var(--bone);border:2px solid var(--walnut-2)}
+.ev h3{font-size:clamp(28px,2.6vw,38px);line-height:1.12;font-weight:400;margin-bottom:12px}
+.ev p{color:var(--ink-soft)}
+.pull{display:grid;grid-template-columns:var(--spine) minmax(0,1fr);padding:10px 0 90px}
+.pull blockquote{grid-column:2;margin:0;padding-left:44px;max-width:900px}
+.pull blockquote p{font:italic 400 clamp(28px,3vw,44px)/1.22 var(--serif);color:var(--lacquer)}
+.pull cite{display:block;margin-top:18px;font:normal 600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.tricolor{display:flex;width:54px;height:4px;margin-bottom:22px}
+.tricolor i{flex:1}
+.tricolor i:nth-child(1){background:var(--it-green)}.tricolor i:nth-child(2){background:#f3efe6;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}.tricolor i:nth-child(3){background:var(--it-red)}
 
-  /* ============ HERO ============ */
-  .hero{padding-top:clamp(3rem,7vw,5.5rem)}
-  .hero .wrap{display:grid; grid-template-columns:1.05fr 0.95fr; gap:clamp(2rem,5vw,4rem); align-items:center}
-  .hero h1{font-size:clamp(2.8rem,5.2vw,4.5rem); line-height:1.08}
-  .hero-lede{font-size:1.32rem; color:var(--ink-soft); max-width:46ch}
-  .hero-actions{display:flex; align-items:center; gap:1.4rem; flex-wrap:wrap; margin-top:1.6rem}
-  .hero-call{display:flex; align-items:center; gap:0.5em; text-decoration:none; color:var(--ink); font-weight:600; font-size:1.05rem}
-  .hero-media{position:relative}
-  .hero-media .grain{aspect-ratio:4/5; border-radius:var(--radius-lg); box-shadow:var(--shadow)}
-  .rating-float{
-    position:absolute; left:-1.3rem; bottom:1.6rem; z-index:3;
-    background:var(--paper); border:1px solid var(--line); box-shadow:var(--shadow);
-    border-radius:var(--radius-lg); padding:0.9rem 1.15rem; display:flex; gap:0.75rem; align-items:center;
-    max-width:210px;
-  }
-  .rating-float .stars{color:var(--brass); font-size:1.05rem; letter-spacing:0.05em}
-  .rating-float strong{display:block; font-size:1.05rem}
-  .rating-float span{display:block; font-size:0.86rem; color:var(--ink-soft)}
-  @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr}
-    .hero-media{order:-1}
-    .rating-float{left:1rem}
-  }
+/* ---------- the work: big text list, each row flashes its own photo ---------- */
+.work{position:relative;padding:120px var(--pad) 120px;display:grid;grid-template-columns:var(--spine) minmax(0,1fr) 300px}
+.work-head{grid-column:1;text-align:right;padding-right:36px}
+.work-head h2{font-size:clamp(34px,3.2vw,48px);line-height:1.06;font-weight:400}
+.work-head p{margin-top:16px;color:var(--dim);font-size:16px}
+.work-list{grid-column:2;list-style:none;margin:0;padding:0 0 0 44px}
+.work-list li{border-top:1px solid var(--lacquer-line);padding:22px 0 24px;display:grid;grid-template-columns:54px minmax(0,1fr);gap:0 8px}
+.work-list li:last-child{border-bottom:1px solid var(--lacquer-line)}
+.work-list .n{font:400 15px/2.6 var(--serif);color:var(--brass);font-variant-numeric:lining-nums}
+.work-list h3{font-size:clamp(28px,2.7vw,40px);line-height:1.12;font-weight:400}
+.work-list h3 a{text-decoration:none;background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 1px no-repeat;transition:background-size .25s ease}
+.work-list li:hover h3 a,.work-list h3 a:focus-visible{background-size:100% 1px}
+.work-list p{grid-column:2;color:var(--dim);margin-top:6px;max-width:56ch;font-size:16.5px}
+.work-list .thumb{display:none}
+.peek{grid-column:3;position:relative;margin-left:36px}
+.peek-inner{position:sticky;top:120px;aspect-ratio:1;background:var(--lacquer-2);box-shadow:0 0 0 1px var(--lacquer-line)}
+.peek img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .25s ease,transform .35s ease}
+.peek img.on{opacity:1;transform:none}
+.peek p{position:absolute;left:0;right:0;top:calc(100% + 10px);font-size:13.5px;color:var(--dim)}
+.area{grid-column:2;padding:34px 0 0 44px;color:var(--dim);font-size:16px;max-width:64ch}
+.area b{color:var(--bone);font-weight:600}
 
-  /* ============ ICON BADGES (shared by process steps + service cards) ============ */
-  .icon-badge{
-    width:64px; height:64px; border-radius:50%; background:var(--forest-tint); color:var(--forest);
-    display:flex; align-items:center; justify-content:center; flex:none;
-    transition:transform .3s cubic-bezier(.2,.8,.2,1);
-  }
-  .icon-badge.sm{width:46px; height:46px}
+/* ---------- from the bench + reviews, on bone ---------- */
+.bench{position:relative;padding:110px var(--pad) 60px}
+.plates{display:grid;grid-template-columns:var(--spine) repeat(4,minmax(0,1fr));gap:0 28px;align-items:start}
+.bench-head{position:absolute;left:var(--pad);top:110px;width:calc((100% - 2*var(--pad))*.26 - 36px);text-align:right}
+.bench-head h2{font-size:clamp(34px,3.2vw,48px);line-height:1.06;font-weight:400}
+.bench-head p{margin-top:14px;color:var(--ink-soft);font-size:16px}
+.swipe{display:none}
+.plates:focus-visible{outline-offset:8px}
+.plate{margin:0 0 44px;scroll-margin-top:100px}
+.plates{perspective:900px}
+.plate img{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}
+.plate.tilting img{transition:transform .08s linear;box-shadow:0 18px 30px -14px rgba(40,20,8,.55)}
+.plate img{width:100%;aspect-ratio:1;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.plate.tall img{aspect-ratio:4/5}
+.plate figcaption{margin-top:10px;font-size:14.5px;line-height:1.4;color:var(--ink-soft);border-top:1px solid var(--bone-line);padding-top:8px}
+.plate figcaption b{display:block;color:var(--lacquer);font:500 18px/1.25 var(--serif)}
+.plates .p1{grid-column:2;margin-top:0}
+.plates .p2{grid-column:3;margin-top:90px}
+.plates .p3{grid-column:4;margin-top:24px}
+.plates .p4{grid-column:5;margin-top:130px}
+.plates .p5{grid-column:2;margin-top:-20px}
+.plates .p6{grid-column:3}
+.plates .p7{grid-column:4;margin-top:-50px}
+.plates .p8{grid-column:5}
 
-  /* ============ PROCESS (icon-graphic value narrative) ============ */
-  .process{background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .section-head.center{max-width:620px; margin-left:auto; margin-right:auto; text-align:center}
-  .eyebrow.center{justify-content:center}
-  .process-row{display:flex; align-items:flex-start; justify-content:center; gap:0.25rem; flex-wrap:wrap}
-  .process-step{flex:1 1 190px; max-width:220px; text-align:center; display:flex; flex-direction:column; align-items:center}
-  .process-step .icon-badge{margin-bottom:1.1rem}
-  .process-step:hover .icon-badge{transform:translateY(-3px) scale(1.04)}
-  .process-step h3{font-size:1.18rem; margin-bottom:0.4em}
-  .process-step p{font-size:1rem; color:var(--ink-soft); max-width:24ch; margin-bottom:0}
-  .process-arrow{color:var(--brass-soft); align-self:center; margin-top:30px; flex:0 0 auto}
-  .process-arrow-line{stroke-dasharray:52; stroke-dashoffset:52; transition:stroke-dashoffset 1s ease .25s}
-  .process.in-view .process-arrow-line{stroke-dashoffset:0}
-  @media (max-width:760px){
-    .process-row{flex-direction:column; align-items:center}
-    .process-arrow{transform:rotate(90deg); margin:0.15rem 0}
-  }
+.reviews{position:relative;padding:40px var(--pad) 120px}
+.rv-top{display:grid;grid-template-columns:var(--spine) minmax(0,1fr);margin-bottom:46px}
+.rv-top .score{grid-column:1;text-align:right;padding-right:36px}
+.score .big{font:400 clamp(64px,6vw,92px)/.9 var(--serif);color:var(--walnut-2)}
+.score .stars{color:var(--brass-ink);letter-spacing:.14em;display:block;margin-top:8px}
+.score p{font-size:14.5px;color:var(--ink-soft);margin-top:6px}
+.rv-top blockquote{grid-column:2;margin:0;padding-left:44px;max-width:920px}
+.rv-top blockquote p{font:400 clamp(30px,3.3vw,50px)/1.16 var(--serif)}
+.rv-top cite,.rv-list cite{display:block;font:normal 600 12.5px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin-top:16px}
+.rv-list{display:grid;grid-template-columns:var(--spine) repeat(3,minmax(0,1fr));gap:0 40px}
+.rv-list blockquote{margin:0;padding:22px 0 30px;border-top:1px solid var(--bone-line)}
+.rv-list blockquote p{font-size:17.5px;line-height:1.55;color:var(--lacquer)}
+.rv-list .c1{grid-column:2}.rv-list .c2{grid-column:3}.rv-list .c3{grid-column:4}
+.rv-note{grid-column:2 / -1;font-size:14px;color:var(--ink-soft);margin-top:8px}
+.rv-note a{color:var(--lacquer)}
 
-  /* trust strip */
-  .trust-strip{background:var(--cream-deep); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .trust-strip .wrap{display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; padding:2.1rem clamp(1.25rem,4vw,2.5rem)}
-  .trust-item{text-align:center}
-  .trust-item strong{display:block; font-family:'Fraunces',serif; font-size:1.85rem; color:var(--forest); font-weight:560}
-  .trust-item span{font-size:0.96rem; color:var(--ink-soft)}
-  @media (max-width:720px){.trust-strip .wrap{grid-template-columns:1fr; gap:1.4rem}}
+/* ---------- the life of a piece, on walnut ---------- */
+.process{padding:90px var(--pad) 96px;position:relative}
+.process-grid{display:grid;grid-template-columns:var(--spine) repeat(4,minmax(0,1fr));gap:0 28px}
+.process h2{grid-column:1;text-align:right;padding-right:8px;font-size:clamp(32px,3vw,44px);line-height:1.06;font-weight:400}
+.step{border-top:1px solid rgba(236,228,212,.35);padding-top:16px}
+.step .roman{font:400 34px/1 var(--serif);color:var(--brass)}
+.step h3{font:500 21px/1.25 var(--serif);margin:14px 0 8px}
+.step p{font-size:16px;color:#e2d6c3}
 
-  /* ============ ABOUT ============ */
-  .about .wrap{display:grid; grid-template-columns:0.78fr 1.22fr; gap:clamp(2rem,5vw,4rem); align-items:start}
-  .about-media .grain{aspect-ratio:3/4; border-radius:var(--radius-lg); box-shadow:var(--shadow-sm)}
-  .about-quote{
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line);
-    padding:1.6rem 0; margin:1.6rem 0; position:relative;
-  }
-  .about-quote .mark{font-family:'Fraunces',serif; font-style:italic; color:var(--brass); font-size:2.4rem; line-height:0; position:relative; top:0.6rem}
-  .about-quote p{font-family:'Fraunces',serif; font-size:1.4rem; font-style:italic; color:var(--ink); line-height:1.55; font-weight:440}
-  .about-quote cite{display:block; margin-top:0.9rem; font-style:normal; font-family:'Archivo',sans-serif; font-size:0.92rem; color:var(--ink-soft)}
-  @media (max-width:860px){.about .wrap{grid-template-columns:1fr}}
+/* ---------- visit: today at the end of the spine ---------- */
+.visit{position:relative;padding:120px var(--pad) 100px}
+.visit-grid{display:grid;grid-template-columns:var(--spine) minmax(0,1fr)}
+.visit .y{grid-column:1;text-align:right;padding-right:36px;font:400 clamp(52px,5vw,76px)/.9 var(--serif);color:var(--brass)}
+.visit-body{grid-column:2;padding-left:44px}
+.visit h2{font-size:clamp(40px,4.4vw,64px);line-height:1.02;font-weight:400;max-width:15ch}
+.visit .sub{margin-top:16px;color:var(--dim);max-width:56ch}
+.hours{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--lacquer-line);max-width:980px}
+.hours li{padding:14px 12px 16px;border-right:1px solid var(--lacquer-line)}
+.hours li:last-child{border-right:0}
+.hours .d{display:block;font:600 12px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.hours .t{display:block;margin-top:8px;font:400 18px/1.25 var(--serif);font-variant-numeric:lining-nums}
+.hours li.today{background:var(--bone);color:var(--lacquer)}
+.hours li.today .d{color:var(--walnut-2)}
+.hours-note{margin-top:14px;font-size:15px;color:var(--dim)}
+.colophon{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:44px;margin-top:56px;max-width:980px}
+.addr{font:400 24px/1.35 var(--serif)}
+.addr .label{display:block;color:var(--brass);margin-bottom:10px;font-family:var(--sans)}
+.contact-lines{margin-top:24px;display:grid;gap:4px}
+.contact-lines a{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:17px}
+.contact-lines svg{width:18px;height:18px;color:var(--brass);flex:none}
+.ask{margin-top:22px;font-size:15px;color:var(--dim);max-width:40ch}
+.map{height:340px;background:var(--lacquer-2);box-shadow:0 0 0 1px var(--lacquer-line)}
+.map canvas{filter:sepia(.45) brightness(1.5) contrast(1.05)}
+.map-link{margin-top:12px;display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:16px}
+.map-link svg{width:16px;height:16px}
 
-  /* ============ SERVICES ============ */
-  .services-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1.5rem}
-  .service-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:2rem 1.75rem; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease, border-color .25s ease;
-  }
-  .service-card:hover{transform:translateY(-5px); box-shadow:var(--shadow-sm); border-color:var(--walnut)}
-  .service-card:hover .icon-badge{transform:translateY(-2px) scale(1.05)}
-  .service-top{display:flex; align-items:center; gap:0.9rem; margin-bottom:1.1rem}
-  .service-num{font-family:'Fraunces',serif; font-style:italic; color:var(--brass-soft); font-size:1.05rem}
-  .service-card h3{font-size:1.4rem; margin-bottom:0.55em}
-  .service-card p{color:var(--ink-soft); font-size:1.08rem; margin-bottom:0}
+footer{padding:56px var(--pad) 40px;border-top:1px solid var(--lacquer-line);display:grid;grid-template-columns:var(--spine) minmax(0,1fr) auto;align-items:start;font-size:15px;color:var(--dim)}
+footer .f-brand{display:flex;gap:14px;align-items:center;color:var(--bone)}
+footer .f-brand svg{width:70px;height:56px}
+footer .f-brand b{font:500 20px/1.15 var(--serif);display:block}
+footer .f-mid{padding-left:44px}
+footer .f-mid p+p{margin-top:6px}
+footer .credit{text-align:right}
+footer .credit a{color:var(--bone)}
 
-  /* ============ GALLERY ============ */
-  .gallery-grid{display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:190px; gap:1.25rem}
-  .gallery-item{position:relative; display:flex; flex-direction:column}
-  .gallery-item .grain{flex:1; border-radius:var(--radius); overflow:hidden}
-  .gallery-item .grain .ph-icon{transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-  .gallery-item:hover .grain .ph-icon{transform:scale(1.08)}
-  .gallery-cap{margin-top:0.7rem}
-  .gallery-cap strong{display:block; font-size:1.08rem; font-weight:600}
-  .gallery-cap span{font-size:0.92rem; color:var(--ink-faint)}
-  .gallery-item.span-2{grid-column:span 2}
-  .gallery-item.row-2{grid-row:span 2}
-  @media (max-width:960px){
-    .gallery-grid{grid-template-columns:repeat(2,1fr); grid-auto-rows:220px}
-    .gallery-item.span-2{grid-column:span 2}
-    .gallery-item.row-2{grid-row:span 1}
-  }
-  @media (max-width:560px){
-    .gallery-grid{grid-template-columns:1fr; grid-auto-rows:240px}
-    .gallery-item.span-2{grid-column:span 1}
-  }
+/* phone call bar: appears after the hero, hides at the visit section */
+.callbar{display:none}
 
-  /* ============ BEFORE / AFTER (static, arrow-divided) ============ */
-  .ba-featured{max-width:780px; margin:0 auto clamp(3rem,6vw,4rem)}
-  .ba-static{display:grid; grid-template-columns:1fr auto 1fr; gap:clamp(1rem,3vw,1.75rem); align-items:center}
-  .ba-panel{position:relative; border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-sm); aspect-ratio:3/4}
-  .ba-panel .grain{width:100%; height:100%; border-radius:0}
-  .ba-panel.ba-before .grain{filter:grayscale(0.5) brightness(0.92) contrast(0.94)}
-  .ba-tag{position:absolute; top:0.9rem; left:0.9rem; z-index:2; background:color-mix(in srgb, var(--paper) 88%, transparent); border:1px solid var(--line); color:var(--ink-soft); font-size:0.78rem; font-weight:600; letter-spacing:0.06em; text-transform:uppercase; padding:0.3rem 0.6rem; border-radius:100px; font-family:'Archivo',sans-serif}
-  .ba-arrow{display:flex; flex-direction:column; align-items:center; gap:0.4rem; color:var(--brass); flex:none}
-  .ba-arrow span{font-family:'Archivo',sans-serif; font-weight:600; font-size:0.78rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--walnut)}
-  .ba-cap{margin-top:1rem; text-align:center}
-  .ba-cap strong{display:block; font-size:1.08rem; font-weight:600}
-  .ba-cap span{font-size:0.92rem; color:var(--ink-faint)}
-  @media (max-width:640px){
-    .ba-static{grid-template-columns:1fr; justify-items:center}
-    .ba-arrow{transform:rotate(90deg); margin:0.2rem 0}
-    .ba-arrow span{transform:rotate(-90deg)}
-    .ba-panel{width:100%}
-  }
+@media (max-width:1100px){
+  .hero{grid-template-columns:var(--spine) minmax(0,1fr) 250px}
+  .board figure img{width:160px}
+  .plates{grid-template-columns:var(--spine) repeat(3,minmax(0,1fr))}
+  .plates .p4,.plates .p8{display:none}
+}
+@media (max-width:900px){
+  :root{--pad:16px}
+  .nav{padding:10px 16px}
+  .label,.ev .y small,.tag,.hours .d,.rv-top cite,.rv-list cite,.pull cite,.board-sign h2{font-size:14px;letter-spacing:.1em}
+  .brand small{font-size:14px;letter-spacing:.14em;font-weight:500}
+  .brand b{font-size:17px}
+  .nav-links{display:none}
+  .nav-call span{display:none}
+  .nav-call{width:48px;height:48px;padding:0;justify-content:center}
+  .nav-call svg{width:20px;height:20px}
+  .brand svg{width:50px;height:40px}
+  .brand b{font-size:17px}
+  .hero::after,.spine::after,.ba::after,.work::after,.bench::after,.reviews::after,.visit::after{left:16px}
+  .hero{display:flex;flex-direction:column;min-height:0;padding:118px 16px 48px 40px}
+  .hero-main{order:1}.hero-note{order:2}.board{order:3}
+  .ghost{font-size:44vw;top:52px;left:-.04em}
+  .hero-note{text-align:left;padding:0;margin-top:30px;max-width:none}
+  .hero-main{padding-left:0}
+  .proof{font-size:14px;margin-bottom:18px}
+  .hero h1{font-size:clamp(40px,11.4vw,54px);max-width:none}
+  .lede{font-size:17.5px;margin-top:20px}
+  .actions{gap:8px 20px}
+  .btn{width:100%;justify-content:center}
+  .board{margin:44px 0 0 0;display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:end}
+  .board figure{margin:0}
+  .board figure img{width:120px}
+  .chair-shadow{width:110px;margin-left:-55px}
+  .board figcaption{display:none}
+  .ba{display:block;padding:80px 16px 80px 40px}
+  .ba::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:var(--brass);opacity:.7}
+  .ba-text{text-align:left;padding:0;margin-bottom:26px}
+  .ba-stage{padding-left:0}
+  .ba-frame{grid-template-columns:1fr;gap:12px}
+  .ba.is-anim .ba-frame{width:100%}
+  .spine{padding:80px 16px 24px 40px}
+  .intro,.ev,.pull,.rv-top,.visit-grid{display:block}
+  .intro .label{display:block;text-align:left;padding:0 0 10px}
+  .intro h2,.pull blockquote,.rv-top blockquote,.visit-body{padding-left:0}
+  .ev{padding:16px 0 40px}
+  .ev .y{text-align:left;padding:0 0 12px;font-size:48px}
+  .ev .b{padding-left:0}
+  .ev .b::before{left:-33px;top:-52px}
+  .pull{padding-bottom:56px}
+  .work{display:block;padding:80px 16px 80px 40px}
+  .work::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:var(--brass);opacity:.7}
+  .work-head{text-align:left;padding:0 0 26px}
+  .work-list{padding-left:0;border-left:0}
+  .work-list li{grid-template-columns:1fr 84px;gap:0 14px}
+  .work-list .n{display:none}
+  .work-list h3{font-size:26px;grid-column:1}
+  .work-list p{grid-column:1}
+  .work-list .thumb{display:block;grid-column:2;grid-row:1 / span 2;width:84px;height:84px;object-fit:cover;align-self:start}
+  .peek{display:none}
+  .area{padding:26px 0 0}
+  .bench{padding:80px 16px 30px 40px}
+  .bench::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:var(--walnut-2);opacity:.55}
+  .plates{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-16px;padding:0 16px 8px 0}
+  .bench-head{position:static;width:auto;text-align:left;margin-bottom:24px}
+  .bench-head h2{font-size:34px}
+  .swipe{display:inline}
+  .plate{flex:0 0 72%;scroll-snap-align:start;margin:0 !important}
+  .plates .p4,.plates .p8{display:block}
+  .reviews{padding:40px 16px 80px 40px}
+  .reviews::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:var(--walnut-2);opacity:.55}
+  .rv-top .score{text-align:left;padding:0 0 18px}
+  .rv-top blockquote p{font-size:27px}
+  .rv-list{display:block}
+  .process{padding:72px 16px 72px 40px}
+  .process-grid{display:block}
+  .process h2{text-align:left;padding:0 0 24px}
+  .step{display:grid;grid-template-columns:44px 1fr;gap:0 12px;padding:14px 0 18px}
+  .step .roman{font-size:26px;grid-row:1 / span 2}
+  .step h3{margin:0 0 4px;font-size:20px}
+  .visit{padding:80px 16px 96px 40px}
+  .visit::after{content:"";position:absolute;top:0;bottom:0;left:16px;width:1px;background:var(--brass);opacity:.7}
+  .visit .y{text-align:left;padding:0 0 12px;font-size:48px}
+  .hours{grid-template-columns:1fr;margin-top:28px}
+  .hours li{display:flex;justify-content:space-between;align-items:center;border-right:0;border-bottom:1px solid var(--lacquer-line);padding:10px 14px;min-height:44px}
+  .hours li:last-child{border-bottom:0}
+  .hours .t{margin:0;font-size:17px}
+  .colophon{grid-template-columns:1fr;gap:30px;margin-top:40px}
+  .map{height:260px}
+  footer{display:block;padding:40px 16px 110px}
+  footer .f-mid{padding:24px 0 0}
+  footer .credit{text-align:left;margin-top:18px}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(22,17,13,.96);border-top:1px solid var(--lacquer-line);gap:10px;transform:translateY(110%);visibility:hidden;transition:transform .25s ease,visibility 0s linear .25s}
+  .callbar.show{transform:none;visibility:visible;transition:transform .25s ease}
+  html{scroll-padding-bottom:96px}
+  .callbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;text-decoration:none;font:500 17px/1 var(--serif)}
+  .callbar .c{background:var(--brass);color:var(--lacquer)}
+  .callbar .e{border:1px solid var(--lacquer-line);color:var(--bone);flex:0 0 38%}
+  .callbar svg{width:18px;height:18px}
+}
 
-  /* ============ REVIEWS ============ */
-  .reviews-top{display:flex; align-items:baseline; gap:1.5rem; flex-wrap:wrap; margin-bottom:2.5rem}
-  .review-score{display:flex; align-items:center; gap:0.9rem}
-  .review-score .num{font-family:'Fraunces',serif; font-size:3.1rem; font-weight:560; line-height:1}
-  .review-score .stars{color:var(--brass); letter-spacing:0.06em}
-  .review-score-sub{font-size:0.96rem; color:var(--ink-soft)}
-  .review-divider{width:1px; height:36px; background:var(--line)}
-  .reviews-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem}
-  .review-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:1.75rem; position:relative; transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s ease;
+/* timeline dots fill in as they cross the middle of the screen (CSS only, final state without support) */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline: view()){
+    .ev .b::before{animation:fillDot linear both;animation-timeline:view();animation-range:entry 30% cover 45%}
+    @keyframes fillDot{from{background:var(--bone)}to{background:var(--walnut-2)}}
   }
-  .review-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-sm)}
-  .review-card .mark{font-family:'Fraunces',serif; font-style:italic; color:var(--brass); font-size:1.8rem; line-height:0; display:block; margin-bottom:0.9rem}
-  .review-card p{font-size:1.08rem; color:var(--ink); margin-bottom:1.1rem}
-  .review-card cite{font-style:normal; display:flex; flex-direction:column; gap:0.15rem; font-size:0.92rem; color:var(--ink-soft); border-top:1px solid var(--line); padding-top:0.85rem}
-  .review-card cite b{color:var(--ink); font-weight:600}
-  @media (max-width:860px){.reviews-grid{grid-template-columns:1fr}}
-
-  /* ============ HOURS / LOCATION ============ */
-  .hours-loc{background:var(--cream-deep)}
-  .hours-loc .wrap{display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem)}
-  .hours-table{width:100%; border-collapse:collapse; margin:1.3rem 0 1.5rem}
-  .hours-table td{padding:0.55rem 0; border-bottom:1px solid var(--line); font-size:1.08rem}
-  .hours-table td:last-child{text-align:right; color:var(--ink-soft)}
-  .hours-note{font-size:1rem; color:var(--ink-soft); border-left:2px solid var(--brass); padding-left:0.9rem}
-  .map-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:1.75rem; box-shadow:var(--shadow-sm);
-  }
-  .pin{width:38px; height:38px; border-radius:50%; background:var(--forest-tint); display:flex; align-items:center; justify-content:center; color:var(--forest); margin-bottom:1rem}
-  .map-card address{font-style:normal; line-height:1.6; margin-bottom:1.1rem}
-  .contact-row{display:flex; flex-direction:column; gap:0.65rem; margin-bottom:1.3rem}
-  .contact-row a{display:flex; align-items:center; gap:0.6em; text-decoration:none; font-size:1.08rem; color:var(--ink)}
-  .contact-row a:hover{color:var(--forest)}
-  @media (max-width:860px){.hours-loc .wrap{grid-template-columns:1fr}}
-
-  /* ============ CONTACT FORM ============ */
-  .contact-form{background:var(--paper); border:1px solid var(--line); border-radius:var(--radius-lg); padding:clamp(1.75rem,4vw,2.75rem); box-shadow:var(--shadow-sm)}
-  .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem}
-  .form-grid .full{grid-column:1/-1}
-  label{display:flex; flex-direction:column; gap:0.4rem; font-size:0.94rem; font-weight:600; color:var(--ink)}
-  input,textarea,select{
-    font-family:'Archivo',sans-serif; font-size:1.08rem; padding:0.75rem 0.85rem;
-    border:1px solid var(--line); border-radius:6px; background:var(--cream); color:var(--ink);
-  }
-  input:focus,textarea:focus,select:focus{outline:2px solid var(--forest); outline-offset:1px}
-  textarea{resize:vertical; min-height:110px}
-  .form-foot{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; margin-top:1.4rem}
-  .or-call{font-size:0.96rem; color:var(--ink-soft)}
-  .or-call a{color:var(--forest); font-weight:600; text-decoration:none}
-  .contact-head{display:grid; grid-template-columns:1fr 1fr; gap:clamp(2rem,5vw,4rem); align-items:start; margin-bottom:2.5rem}
-  @media (max-width:860px){.contact-head{grid-template-columns:1fr} .form-grid{grid-template-columns:1fr}}
-
-  /* ============ FOOTER ============ */
-  footer{background:var(--ink); color:var(--cream); padding:3rem 0 2rem}
-  footer .wrap{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2rem}
-  footer .f-brand{font-family:'Fraunces',serif; font-size:1.55rem; margin-bottom:0.6rem; font-weight:560}
-  footer .f-col p, footer .f-col a{color:rgba(248,243,233,0.7); font-size:1.02rem; text-decoration:none; margin-bottom:0.4rem; display:block}
-  footer .f-col a:hover{color:var(--brass)}
-  footer .f-bottom{border-top:1px solid rgba(248,243,233,0.15); margin-top:2.5rem; padding-top:1.5rem; text-align:center; font-size:0.9rem; color:rgba(248,243,233,0.5)}
+  .hero .board img{animation:settle .9s cubic-bezier(.2,.7,.2,1) .15s both}
+  @keyframes settle{from{opacity:0}to{opacity:1}}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="arcTop" d="M14 50 A 46 36 0 0 1 106 50"/>
+    <path id="arcBot" d="M18 52 A 44 34 0 0 0 102 52"/>
+    <clipPath id="badgeField"><ellipse cx="60" cy="50" rx="31" ry="21"/></clipPath>
+  </defs>
+  <symbol id="badge" viewBox="0 0 120 100">
+    <ellipse cx="60" cy="50" rx="58" ry="47" fill="#6b3a22"/>
+    <ellipse cx="60" cy="50" rx="58" ry="47" fill="none" stroke="#c9a052" stroke-width="1.6"/>
+    <ellipse cx="60" cy="50" rx="33" ry="23" fill="none" stroke="#c9a052" stroke-width="1"/>
+    <g clip-path="url(#badgeField)"><rect x="29" y="27" width="21" height="46" fill="#0e7a45"/><rect x="50" y="27" width="20" height="46" fill="#f3efe6"/><rect x="70" y="27" width="21" height="46" fill="#c0392b"/></g>
+    <text x="60" y="61" text-anchor="middle" font-family="Bodoni Moda, Didot, Georgia, serif" font-weight="700" font-size="31" fill="#16110d">GC</text>
+    <text font-family="Bodoni Moda, Georgia, serif" font-size="9.4" font-weight="600" letter-spacing="1.2" fill="#ece4d4"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">GIANNI CORVASCE</textPath></text>
+    <text font-family="Bodoni Moda, Georgia, serif" font-size="9.4" font-weight="600" letter-spacing="1.6" fill="#ece4d4"><textPath href="#arcBot" startOffset="50%" text-anchor="middle" dominant-baseline="hanging">RESTORATION</textPath></text>
+  </symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+</svg>
 
-<header class="site-nav">
-  <div class="wrap">
-    <a href="#top" class="brand">Gianni Corvasce <em>Restoration</em></a>
-    <nav>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about">About</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
+<header class="nav" id="nav">
+  <a class="brand" href="#top">
+    <svg aria-hidden="true" focusable="false"><use href="#badge"/></svg>
+    <span><b>Gianni Corvasce</b><small>Restoration</small></span>
+  </a>
+  <div class="nav-right">
+    <nav aria-label="Sections">
+      <ul class="nav-links">
+        <li><a href="#before-after">Before and after</a></li>
+        <li><a href="#work">The work</a></li>
         <li><a href="#reviews">Reviews</a></li>
         <li><a href="#visit">Visit</a></li>
       </ul>
     </nav>
-    <div class="nav-right">
-      <a class="nav-tel" href="tel:+15103254552" aria-label="Call (510) 325-4552">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-        <span class="tel-text">(510) 325-4552</span>
-      </a>
-      <a class="btn btn-primary btn-sm" href="#contact">Request a Quote</a>
-    </div>
-    <button class="hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
+    <a class="nav-call" href="tel:+15103254552" aria-label="Call Gianni at (510) 325-4552"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="num">(510) 325-4552</span></a>
   </div>
 </header>
 
-<main id="top">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Berkeley, CA &middot; ActivSpace Workshop &middot; Full-Service Restoration</p>
-        <h1>Restoration worth passing down.</h1>
-        <p class="hero-lede">Gianni Corvasce repairs and refinishes fine furniture, cabinetry, doors, and specialty pieces from a family trade rooted in three generations of Italian craftsmanship. Chairs, dressers, tables, built-ins &mdash; even the occasional instrument &mdash; it's the kind of work that turns a damaged piece back into the one your family gathers around.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Request a Quote</a>
-          <a class="hero-call" href="tel:+15103254552">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            or call (510) 325-4552
-          </a>
-        </div>
-      </div>
-      <div class="hero-media">
-        <div class="grain has-photo tint">
-          <img src="images/hero-live-edge-table.jpg" alt="Restored live-edge wood table, natural grain finish" loading="eager">
-        </div>
-        <div class="rating-float">
-          <span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-          <div><strong>4.9 / 5.0</strong><span>44 Yelp reviews &middot; 5.0 on Google</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="trust-strip">
-    <div class="wrap">
-      <div class="trust-item"><strong>3</strong><span>Generations of Italian craftsmanship</span></div>
-      <div class="trust-item"><strong>4.9&#9733;</strong><span>Average rating across 44 Yelp reviews</span></div>
-      <div class="trust-item"><strong>100%</strong><span>Real reviews, no fabricated testimonials</span></div>
+<main id="main">
+<section class="hero dark" id="top" data-ground="dark" aria-labelledby="hero-title">
+  <p class="ghost num" aria-hidden="true">1969</p>
+  <p class="hero-note"><span class="label">1969</span>The year Andrea Corvasce brought his craft from Rome to San Francisco. His son Gianni carries it on.</p>
+  <div class="hero-main">
+    <p class="proof"><span><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b class="num">5.0</b> on Google</span><span><b class="num">44</b> reviews on Yelp</span><span>West Berkeley workshop</span></p>
+    <h1 id="hero-title">Your family's furniture, <em>restored by hand</em> in Berkeley.</h1>
+    <p class="lede">Repair, refinishing and restoration for chairs, tables, dressers, cabinets and doors, from a family trade three generations deep.</p>
+    <div class="actions">
+      <a class="btn" href="tel:+15103254552"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call <span class="num">(510) 325-4552</span></a>
+      <a class="textlink" href="mailto:giannicorvasce@yahoo.com?subject=Restoration%20question"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email photos of your piece</a>
     </div>
   </div>
-
-  <!-- ============ PROCESS ============ -->
-  <section class="reveal process" id="process">
-    <div class="wrap">
-      <div class="section-head center">
-        <p class="eyebrow center">The Process</p>
-        <h2>From damaged to worth passing down</h2>
-      </div>
-      <div class="process-row">
-        <div class="process-step">
-          <div class="icon-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><path d="M4 14l4-3 3 4 3-6 6 5"/></svg>
-          </div>
-          <h3>Damaged or Worn</h3>
-          <p>Water rings, scratches, broken joints, decades of use.</p>
-        </div>
-        <div class="process-arrow" aria-hidden="true">
-          <svg width="60" height="16" viewBox="0 0 60 16" fill="none">
-            <path class="process-arrow-line" d="M1 8h50" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M45 3l6 5-6 5" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          </svg>
-        </div>
-        <div class="process-step">
-          <div class="icon-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 3l7 7-9 9-7 1 1-7 8-8z"/><path d="M13 6l5 5"/></svg>
-          </div>
-          <h3>Restored by Hand</h3>
-          <p>Stripped, repaired, and refinished one piece at a time.</p>
-        </div>
-        <div class="process-arrow" aria-hidden="true">
-          <svg width="60" height="16" viewBox="0 0 60 16" fill="none">
-            <path class="process-arrow-line" d="M1 8h50" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M45 3l6 5-6 5" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          </svg>
-        </div>
-        <div class="process-step">
-          <div class="icon-badge">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21s-7-4.35-9.5-8.5C1 9 2.5 5.5 6 5c2-.2 3.5 1 4 2 .5-1 2-2.2 4-2 3.5.5 5 4 3.5 7.5C19 16.65 12 21 12 21z"/></svg>
-          </div>
-          <h3>Worth Passing Down</h3>
-          <p>Back in your home, ready for another generation.</p>
-        </div>
-      </div>
+  <div class="board">
+    <figure class="chair3d">
+      <span class="chair-shadow" aria-hidden="true"></span>
+      <img src="images/chair-cutout.webp" width="510" height="719" alt="Molded plywood dining chair in warm brown wood on thin metal legs">
+    </figure>
+    <div class="board-sign">
+      <h2>On the bench</h2>
+      <ul>
+        <li>Repair</li>
+        <li>Refinishing</li>
+        <li>Stain, paint and lacquer</li>
+        <li>Heirlooms and antiques</li>
+        <li>Doors and floor touch&#8209;ups</li>
+      </ul>
+      <p class="board-today" id="boardToday"><span class="dot" aria-hidden="true"></span>Mon to Fri, 9 am to 5 pm</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="about reveal" id="about">
-    <div class="wrap">
-      <div class="about-media">
-        <div class="grain">
-          <div class="ph-icon">
-            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-          </div>
-          <span class="placeholder-tag">Add a headshot of Gianni</span>
-        </div>
-      </div>
-      <div class="about-copy">
-        <p class="eyebrow">The Craftsman</p>
-        <h2>A family trade, still done by hand.</h2>
-        <p>Gianni Corvasce learned restoration the way it's been done in his family for three generations. He strips, stains, and lacquers by hand, one piece at a time, out of his workshop at ActivSpace on Seventh Street. Furniture is the core of the business &mdash; dining chairs, cabinetry, exterior doors, flooring finishes, custom furniture painting &mdash; but he's also the person to call for a specialty piece that doesn't fit a neat category, instruments included.</p>
-        <div class="about-quote">
-          <span class="mark">&#8220;</span>
-          <p>Each piece of furniture has its own unique needs. At certain times of the year I'm unable to take on smaller work and I'm often away from the shop, but I try to be accommodating.</p>
-          <cite>&mdash; Gianni Corvasce, in his own words (Yelp)</cite>
-        </div>
-        <p>It's a philosophy his customers notice: reviewers repeatedly mention that he'll tell you honestly when a piece isn't worth restoring, rather than take the work anyway.</p>
-      </div>
+<section class="ba dark" id="before-after" data-ground="dark" aria-labelledby="ba-title">
+  <div class="ba-text">
+    <span class="label">Before and after</span>
+    <h2 id="ba-title">Same dresser. <em>A new finish.</em></h2>
+    <p>A serpentine double dresser, taken from its worn brown finish to black lacquer with new brass pulls.</p>
+    <p class="ba-cap">Every project starts with a talk about the finish you want: wood tone, paint or lacquer, and how much shine.</p>
+  </div>
+  <div class="ba-stage">
+    <div class="ba-frame" id="baFrame">
+      <figure class="ba-before">
+        <img src="images/ba-before.webp" width="462" height="425" alt="Before: eight-drawer serpentine dresser in a dark brown wood finish with ornate brass bail pulls">
+        <span class="tag">Before</span>
+      </figure>
+      <figure class="ba-after">
+        <img src="images/ba-after.webp" width="462" height="425" alt="After: the same dresser refinished in glossy black lacquer with slim brass bar pulls">
+        <span class="tag">After</span>
+      </figure>
+      <span class="ba-edge" aria-hidden="true"></span>
     </div>
-  </section>
+    <p class="ba-progress" aria-hidden="true">Keep scrolling to see the new finish.</p>
+  </div>
+</section>
 
-  <!-- ============ SERVICES ============ -->
-  <section class="reveal" id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">What He Restores</p>
-        <h2>Full-service restoration, not just furniture</h2>
-        <p>Every restoration starts with an honest look at the piece and what it actually needs.</p>
-      </div>
-      <div class="services-grid">
-        <article class="service-card">
-          <div class="service-top">
-            <div class="icon-badge sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg></div>
-            <span class="service-num">01</span>
-          </div>
-          <h3>Furniture Repair &amp; Refinishing</h3>
-          <p>Touch-ups to full refinishing: stripping, sanding, staining, painting, and lacquering for chairs, tables, and case pieces of any age.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-top">
-            <div class="icon-badge sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M5 9h14M5 15h14"/></svg></div>
-            <span class="service-num">02</span>
-          </div>
-          <h3>Heirloom &amp; Antique Restoration</h3>
-          <p>Dressers, mission-style coffee tables, dining sets, and family pieces passed down for generations, including a 100-year-old dining chair and a 60-year-old family highchair, restored intact.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-top">
-            <div class="icon-badge sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 7h18M6 7v13a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7M9 7V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3"/></svg></div>
-            <span class="service-num">03</span>
-          </div>
-          <h3>Cabinetry, Doors &amp; Built-ins</h3>
-          <p>Interior cabinets, exterior doors, and flooring finishes, plus custom furniture painting for pieces that need a new look rather than an old one back.</p>
-        </article>
-        <article class="service-card">
-          <div class="service-top">
-            <div class="icon-badge sm"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="7" cy="17" r="3"/><path d="M9.5 14.5 19 5M19 5h-4M19 5v4"/></svg></div>
-            <span class="service-num">04</span>
-          </div>
-          <h3>Specialty &amp; Instrument Pieces</h3>
-          <p>Beyond furniture, Gianni takes on the odd specialty item that needs a craftsman's hand rather than a factory fix &mdash; a restored guitar has come through his shop before. Ask about your specific piece.</p>
-        </article>
-      </div>
+<section class="spine light" id="lineage" data-ground="light" aria-labelledby="lineage-title">
+  <div class="intro">
+    <p class="label">The family trade</p>
+    <h2 id="lineage-title">Old-world technique, <em>learned at the bench</em> from his father.</h2>
+  </div>
+  <div class="ev">
+    <p class="y num">1969<small>Rome to San Francisco</small></p>
+    <div class="b">
+      <h3>Andrea Corvasce brings his craft to California.</h3>
+      <p>Gianni's father arrives in San Francisco from Rome, carrying the Italian furniture tradition that runs through three generations of the family.</p>
     </div>
-  </section>
-
-  <!-- ============ GALLERY ============ -->
-  <section class="reveal" id="gallery" style="background:var(--cream-deep)">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Recent Work</p>
-        <h2>See the difference</h2>
-        <p>A real, fully-documented transformation, plus real finished photos throughout the gallery below.</p>
-      </div>
-      <div class="ba-featured">
-        <div class="ba-static">
-          <div class="ba-panel ba-before">
-            <div class="grain has-photo"><img src="images/dresser-before.jpg" alt="Double dresser before refinishing, original brown wood finish" loading="lazy"></div>
-            <div class="ba-tag">Before</div>
-          </div>
-          <div class="ba-arrow" aria-hidden="true">
-            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h14M12 6l6 6-6 6"/></svg>
-            <span>Restored</span>
-          </div>
-          <div class="ba-panel ba-after">
-            <div class="grain has-photo"><img src="images/dresser-after.jpg" alt="Double dresser refinished in black lacquer with brass pulls" loading="lazy"></div>
-            <div class="ba-tag">After</div>
-          </div>
-        </div>
-        <div class="ba-cap"><strong>Double Dresser</strong><span>Original wood finish, refinished in black lacquer with new brass pulls</span></div>
-      </div>
-      <div class="gallery-grid">
-        <div class="gallery-item row-2">
-          <div class="grain has-photo"><img src="images/sideboard.jpg" alt="Restored mahogany sideboard in a dining room" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Mahogany Sideboard</strong><span>Dining-room buffet, refinished</span></div>
-        </div>
-        <div class="gallery-item span-2">
-          <div class="grain has-photo"><img src="images/secretary-desk.jpg" alt="Restored mahogany secretary desk" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Secretary Desk</strong><span>Fall-front desk, refinished</span></div>
-        </div>
-        <div class="gallery-item">
-          <div class="grain has-photo"><img src="images/eames-chair.jpg" alt="Restored Eames-style molded plywood chair" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Eames-Style Chair</strong><span>Molded plywood, refinished</span></div>
-        </div>
-        <div class="gallery-item span-2">
-          <div class="grain has-photo"><img src="images/guitar-restoration.jpg" alt="Restored acoustic guitar" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Guitar Restoration</strong><span>Specialty piece &mdash; confirm scope with Gianni</span></div>
-        </div>
-        <div class="gallery-item">
-          <div class="grain has-photo"><img src="images/tansu-cabinet.jpg" alt="Restored tansu-style cabinet with brass hardware" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Tansu-Style Cabinet</strong><span>Hardware &amp; finish restoration</span></div>
-        </div>
-        <div class="gallery-item">
-          <div class="grain has-photo"><img src="images/art-deco-pair.jpg" alt="Restored art deco cabinet and side table" loading="lazy"></div>
-          <div class="gallery-cap"><strong>Art Deco Pair</strong><span>Cabinet &amp; side table, refinished</span></div>
-        </div>
-      </div>
+  </div>
+  <div class="ev">
+    <p class="y num">1990<small>Father and son</small></p>
+    <div class="b">
+      <h3>Gianni starts work at his father's side.</h3>
+      <p>Over the years he absorbed the old-world techniques of furniture restoration, and learned to work with newer methods and materials too.</p>
     </div>
-  </section>
-
-  <!-- ============ REVIEWS ============ -->
-  <section class="reveal" id="reviews">
-    <div class="wrap">
-      <div class="reviews-top">
-        <div class="review-score">
-          <span class="num">4.9</span>
-          <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="review-score-sub">44 reviews on Yelp</div></div>
-        </div>
-        <div class="review-divider"></div>
-        <div class="review-score">
-          <span class="num">5.0</span>
-          <div><span class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><div class="review-score-sub">Google Business reviews</div></div>
-        </div>
-      </div>
-      <div class="reviews-grid">
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>Gianni works miracles. One of my 100-plus-year-old dining room chairs was broken and I didn't think it was fixable. He made it look new. He does fantastic work.</p>
-          <cite><b>Matt G.</b>Oakland, CA &middot; Yelp</cite>
-        </article>
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>Thank you for the outstanding job restoring and modernizing our family heirloom. You gave honest feedback about what could and couldn't be done. For anyone considering furniture restoration, Gianni is your guy.</p>
-          <cite><b>Adam K.</b>San Bruno, CA &middot; Yelp</cite>
-        </article>
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>I brought in an antique English child's highchair that's been in my family for over 60 years. He took pride in finding and adding an antique crystal door knob, which I love. It adds sparkle to the chair.</p>
-          <cite><b>Tori E.</b>Oakland, CA &middot; Yelp</cite>
-        </article>
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>Gianni did a fabulous job on an antique dresser I inherited from my mother. He was great to work with, very professional, and the piece turned out great.</p>
-          <cite><b>Kristin M.</b>Alameda, CA &middot; Yelp</cite>
-        </article>
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>He really knows his stuff and cares so much about the details. My mid-century dresser had a lot of scratches and water damage and now looks brand new. Highly recommend.</p>
-          <cite><b>Molly R.</b>Berkeley, CA &middot; Yelp</cite>
-        </article>
-        <article class="review-card">
-          <span class="mark">&#8220;</span>
-          <p>Gianni restored my old Mission-style coffee table. It was a mess: water rings, discoloration, damage from kids and cats. Now I actually enjoy looking at it.</p>
-          <cite><b>Catherine P.</b>Oakland, CA &middot; Yelp</cite>
-        </article>
-      </div>
+  </div>
+  <div class="ev">
+    <p class="y">Today<small>Seventh Street, Berkeley</small></p>
+    <div class="b">
+      <h3>A workshop at ActivSpace in West Berkeley.</h3>
+      <p>Pieces come to Suite 151 from across the Bay Area for stripping, sanding, staining, painting and lacquer, one step at a time.</p>
     </div>
-  </section>
+  </div>
+  <div class="pull">
+    <blockquote>
+      <div class="tricolor" aria-hidden="true"><i></i><i></i><i></i></div>
+      <p>&ldquo;Each piece of furniture has its own unique needs during the process of restoration.&rdquo;</p>
+      <cite>Gianni Corvasce Restoration</cite>
+    </blockquote>
+  </div>
+</section>
 
-  <!-- ============ HOURS & LOCATION ============ -->
-  <section class="hours-loc reveal" id="visit">
-    <div class="wrap">
-      <div class="hours-copy">
-        <p class="eyebrow">Visit the Workshop</p>
-        <h2>Hours &amp; drop-off</h2>
-        <table class="hours-table">
-          <tr><td>Monday &ndash; Friday</td><td>By appointment</td></tr>
-          <tr><td>Saturday</td><td>By appointment</td></tr>
-          <tr><td>Sunday</td><td>Closed</td></tr>
-        </table>
-        <p class="hours-note">Gianni works seasonally around larger projects, so hours vary. Call or email ahead to schedule a drop-off or shop visit.</p>
-      </div>
-      <div class="map-card">
-        <div class="pin">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-        </div>
-        <address>
-          2703 Seventh St, Suite 151 (ActivSpace)<br>
-          Berkeley, CA 94710
-        </address>
-        <div class="contact-row">
-          <a href="tel:+15103254552">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            (510) 325-4552
-          </a>
-          <a href="mailto:giannicorvasce@yahoo.com">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m22 6-10 7L2 6"/></svg>
-            giannicorvasce@yahoo.com
-          </a>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&query=2703+Seventh+St+Berkeley+CA+94710" target="_blank" rel="noopener">Get Directions</a>
-      </div>
+<div class="grain-rule" aria-hidden="true"></div>
+<section class="work dark" id="work" data-ground="dark" aria-labelledby="work-title">
+  <div class="work-head">
+    <h2 id="work-title">What comes through the workshop</h2>
+    <p>Fine furniture, new and old, in all manner of finishing.</p>
+  </div>
+  <ul class="work-list" id="workList">
+    <li data-peek="0">
+      <span class="n num">01</span>
+      <h3><a href="#plate-table">Dining tables and chairs</a></h3>
+      <p>Loose joints, broken parts, water stains and worn finishes, from 1940s dining sets to a 150-year-old farm table.</p>
+      <img class="thumb" src="images/extension-dining-table.jpg" width="348" height="348" alt="" loading="lazy">
+    </li>
+    <li data-peek="1">
+      <span class="n num">02</span>
+      <h3><a href="#plate-desk">Dressers, desks and cabinets</a></h3>
+      <p>Stripped, sanded, stained, painted or lacquered, with hardware cleaned or replaced.</p>
+      <img class="thumb" src="images/secretary-desk.jpg" width="348" height="348" alt="" loading="lazy">
+    </li>
+    <li data-peek="2">
+      <span class="n num">03</span>
+      <h3><a href="#plate-tansu">Heirlooms and antiques</a></h3>
+      <p>Family pieces handled with care, and honest advice on what can and can't be done.</p>
+      <img class="thumb" src="images/tansu-cabinet.jpg" width="348" height="348" alt="" loading="lazy">
+    </li>
+    <li data-peek="3">
+      <span class="n num">04</span>
+      <h3><a href="#plate-deco">Mid-century and art deco</a></h3>
+      <p>Teak, veneers and period finishes, with the sheen talked through before work begins.</p>
+      <img class="thumb" src="images/art-deco-pair.jpg" width="348" height="348" alt="" loading="lazy">
+    </li>
+    <li data-peek="4">
+      <span class="n num">05</span>
+      <h3><a href="#plate-burl">Water, fire, smoke and moving damage</a></h3>
+      <p>Rings, scratches and dents repaired, including furniture damaged in a move.</p>
+      <img class="thumb" src="images/burl-coffee-table.jpg" width="348" height="348" alt="" loading="lazy">
+    </li>
+    <li>
+      <span class="n num">06</span>
+      <h3>Doors, floors and in&#8209;home touch&#8209;ups</h3>
+      <p>Exterior door refinishing, interior floor touch-ups, and small repairs done at your home. Working with your designer on a specific look, too.</p>
+    </li>
+  </ul>
+  <div class="peek" aria-hidden="true">
+    <div class="peek-inner" id="peek">
+      <img class="on" src="images/extension-dining-table.jpg" width="348" height="348" alt="" loading="lazy">
+      <img src="images/secretary-desk.jpg" width="348" height="348" alt="" loading="lazy">
+      <img src="images/tansu-cabinet.jpg" width="348" height="348" alt="" loading="lazy">
+      <img src="images/art-deco-pair.jpg" width="348" height="348" alt="" loading="lazy">
+      <img src="images/burl-coffee-table.jpg" width="348" height="348" alt="" loading="lazy">
+      <p id="peekCap">Extension dining table</p>
     </div>
-  </section>
+  </div>
+  <p class="area"><b>Serving the whole Bay Area,</b> from Berkeley, Oakland and Alameda to Richmond, Walnut Creek, Pleasanton, Danville, San Jose and the Peninsula.</p>
+</section>
 
-  <!-- ============ CONTACT ============ -->
-  <section class="reveal" id="contact">
-    <div class="wrap">
-      <div class="contact-head">
+<section class="bench light" id="bench" data-ground="light" aria-labelledby="bench-title">
+  <div class="bench-head">
+    <h2 id="bench-title">From the bench</h2>
+    <p>Finished pieces, from Gianni's own photos.<span class="swipe"> Swipe to see more.</span></p>
+  </div>
+  <div class="plates" tabindex="0" role="region" aria-label="Photo gallery of finished pieces">
+    <figure class="plate p1 tall" id="plate-table-slab"><img src="images/hero-live-edge-table.jpg" width="592" height="740" loading="lazy" alt="Live-edge slab table with a deep reddish-brown finish and rich grain"><figcaption><b>Live-edge slab table</b>Natural edge, deep finish</figcaption></figure>
+    <figure class="plate p2" id="plate-desk"><img src="images/secretary-desk.jpg" width="348" height="348" loading="lazy" alt="Slant-front secretary desk with curved serpentine drawers in polished reddish wood"><figcaption><b>Secretary desk</b>Slant front, serpentine drawers</figcaption></figure>
+    <figure class="plate p3" id="plate-tansu"><img src="images/tansu-cabinet.jpg" width="348" height="348" loading="lazy" alt="Tall tansu-style chest with its writing flap open and ornate iron hardware"><figcaption><b>Tansu-style chest</b>Iron hardware, drop front</figcaption></figure>
+    <figure class="plate p4" id="plate-sideboard"><img src="images/sideboard.jpg" width="348" height="348" loading="lazy" alt="Polished sideboard with brass pulls in a dining room, orchids on top"><figcaption><b>Sideboard</b>Dining room, brass pulls</figcaption></figure>
+    <figure class="plate p5" id="plate-burl"><img src="images/burl-coffee-table.jpg" width="348" height="348" loading="lazy" alt="Round coffee table with a glossy flame-figured veneer top and carved apron"><figcaption><b>Round coffee table</b>Figured veneer top</figcaption></figure>
+    <figure class="plate p6" id="plate-table"><img src="images/extension-dining-table.jpg" width="348" height="348" loading="lazy" alt="Close view of an extension dining table with a glossy, deep red-brown grain"><figcaption><b>Extension dining table</b>Refinished top</figcaption></figure>
+    <figure class="plate p7" id="plate-deco"><img src="images/art-deco-pair.jpg" width="348" height="348" loading="lazy" alt="Art deco cabinet and a curved side table in honey-toned veneer, in the workshop"><figcaption><b>Art deco pair</b>Cabinet and side table</figcaption></figure>
+    <figure class="plate p8" id="plate-guitar"><img src="images/guitar-restoration.jpg" width="348" height="348" loading="lazy" alt="Vintage acoustic guitar body with a warm amber finish and dark binding"><figcaption><b>Acoustic guitar</b>A specialty piece</figcaption></figure>
+  </div>
+</section>
+
+<section class="reviews light" id="reviews" data-ground="light" aria-labelledby="reviews-title">
+  <h2 class="sr-only" id="reviews-title">Reviews</h2>
+  <div class="rv-top">
+    <div class="score">
+      <p class="big num">5.0</p>
+      <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <p>On Google, plus <span class="num">44</span> reviews on Yelp</p>
+    </div>
+    <blockquote>
+      <p>&ldquo;He was super up front about what he could do with them &hellip; and they are gorgeous again.&rdquo;</p>
+      <cite>Tess P., Google, on four mid-century teak chairs</cite>
+    </blockquote>
+  </div>
+  <div class="rv-list">
+    <blockquote class="c1"><p>&ldquo;Clear communication, stuck to his schedule, great price, and beautiful work.&rdquo;</p><cite>Terry N., Google</cite></blockquote>
+    <blockquote class="c2"><p>&ldquo;We have a 150 year old French farm table which needed love and restoration. &hellip; Did he ever rescue the table.&rdquo;</p><cite>Tom B., Google</cite></blockquote>
+    <blockquote class="c3"><p>&ldquo;He lovingly and professionally brought it back to better than it was!&rdquo;</p><cite>Paula M., Google, on a 1940s dining set</cite></blockquote>
+    <blockquote class="c1"><p>&ldquo;Gianni works miracles.&rdquo;</p><cite>Matt G., Yelp, on a 100-plus-year-old dining chair</cite></blockquote>
+    <blockquote class="c2"><p>&ldquo;He evaluates and keeps to his timeline.&rdquo;</p><cite>Tess P., Google</cite></blockquote>
+    <blockquote class="c3"><p>&ldquo;You know how finding a great local mechanic is invaluable? It's the same thing with Gianni.&rdquo;</p><cite>Stephen T., Google</cite></blockquote>
+    <p class="rv-note">Quoted from public reviews on Google and Yelp. <a href="https://www.google.com/maps/place/Gianni+Corvasce+Restoration/@37.8565245,-122.2927018,17z/data=!3m1!4b1!4m6!3m5!1s0x80857ef2314390f7:0xec0c68c3dc645a2!8m2!3d37.8565245!4d-122.2927018!16s%2Fg%2F1tg_9qgj">Read them on Google Maps</a></p>
+  </div>
+</section>
+
+<div class="grain-rule" aria-hidden="true"></div>
+<section class="process wood" id="process" data-ground="dark" aria-labelledby="process-title">
+  <div class="process-grid">
+    <h2 id="process-title">The life of a piece</h2>
+    <div class="step"><p class="roman" aria-hidden="true">I</p><h3>Call or send photos</h3><p>A few pictures, the size, and what happened to it.</p></div>
+    <div class="step"><p class="roman" aria-hidden="true">II</p><h3>An honest look</h3><p>What it needs, what it doesn't, the finish and the sheen you want.</p></div>
+    <div class="step"><p class="roman" aria-hidden="true">III</p><h3>Work at the bench</h3><p>Repair, then strip, sand, stain, paint or lacquer, step by step.</p></div>
+    <div class="step"><p class="roman" aria-hidden="true">IV</p><h3>Home again</h3><p>Back in your house on the timeline you agreed on.</p></div>
+  </div>
+</section>
+
+<div class="grain-rule" aria-hidden="true"></div>
+<section class="visit dark" id="visit" data-ground="dark" aria-labelledby="visit-title">
+  <div class="visit-grid">
+    <p class="y" aria-hidden="true">Visit</p>
+    <div class="visit-body">
+      <h2 id="visit-title">Bring it to Seventh Street, or call first.</h2>
+      <p class="sub">Gianni is often out on in-home work, so call before you drive over with a piece.</p>
+      <ul class="hours" id="hours" aria-label="Opening hours">
+        <li data-day="1"><span class="d">Mon</span><span class="t num">9&ndash;5</span></li>
+        <li data-day="2"><span class="d">Tue</span><span class="t num">9&ndash;5</span></li>
+        <li data-day="3"><span class="d">Wed</span><span class="t num">9&ndash;5</span></li>
+        <li data-day="4"><span class="d">Thu</span><span class="t num">9&ndash;5</span></li>
+        <li data-day="5"><span class="d">Fri</span><span class="t num">9&ndash;5</span></li>
+        <li data-day="6"><span class="d">Sat</span><span class="t">Closed</span></li>
+        <li data-day="0"><span class="d">Sun</span><span class="t">Closed</span></li>
+      </ul>
+      <p class="hours-note" id="hoursNote">Monday to Friday, 9 am to 5 pm, Pacific time.</p>
+      <div class="colophon">
         <div>
-          <p class="eyebrow">Start a Restoration</p>
-          <h2>Tell him what you've got.</h2>
-          <p style="color:var(--ink-soft)">A few details and a photo or two is usually enough for a first estimate. Gianni will follow up to talk through what the piece needs.</p>
+          <p class="addr"><span class="label">The workshop</span>ActivSpace, Suite 151<br>2703 Seventh St<br>Berkeley, CA 94710</p>
+          <div class="contact-lines">
+            <a href="tel:+15103254552"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="num">(510) 325-4552</span></a>
+            <a href="mailto:giannicorvasce@yahoo.com?subject=Restoration%20question"><svg aria-hidden="true"><use href="#i-mail"/></svg>giannicorvasce@yahoo.com</a>
+          </div>
+          <p class="ask">For a quote, email two or three photos of the piece, its size, and what you'd like done.</p>
+        </div>
+        <div>
+          <div class="map" id="map" data-lng="-122.2927018" data-lat="37.8565245" role="img" aria-label="Map of the workshop at 2703 Seventh Street in West Berkeley"></div>
+          <a class="map-link" href="https://www.google.com/maps/place/Gianni+Corvasce+Restoration/@37.8565245,-122.2927018,17z/data=!3m1!4b1!4m6!3m5!1s0x80857ef2314390f7:0xec0c68c3dc645a2!8m2!3d37.8565245!4d-122.2927018!16s%2Fg%2F1tg_9qgj"><svg aria-hidden="true"><use href="#i-pin"/></svg>Get directions in Google Maps</a>
         </div>
       </div>
-      <form class="contact-form" onsubmit="return false;">
-        <div class="form-grid">
-          <label class="full">Name
-            <input type="text" name="name" required>
-          </label>
-          <label>Phone
-            <input type="tel" name="phone">
-          </label>
-          <label>Email
-            <input type="email" name="email">
-          </label>
-          <label class="full">What needs restoring?
-            <textarea name="message" placeholder="e.g. a dining table with water damage and two loose legs" required></textarea>
-          </label>
-        </div>
-        <div class="form-foot">
-          <button class="btn btn-primary" type="submit">Request a Quote</button>
-          <p class="or-call">Prefer to talk it through? <a href="tel:+15103254552">Call (510) 325-4552</a></p>
-        </div>
-      </form>
     </div>
-  </section>
-
+  </div>
+</section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="f-col">
-      <div class="f-brand">Gianni Corvasce Restoration</div>
-      <p>2703 Seventh St, Suite 151<br>Berkeley, CA 94710</p>
-    </div>
-    <div class="f-col">
-      <a href="tel:+15103254552">(510) 325-4552</a>
-      <a href="mailto:giannicorvasce@yahoo.com">giannicorvasce@yahoo.com</a>
-      <a href="#contact">Request a Quote</a>
-    </div>
-    <div class="f-col">
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#reviews">Reviews</a>
-    </div>
+<footer class="dark" data-ground="dark">
+  <div class="f-brand">
+    <svg aria-hidden="true" focusable="false"><use href="#badge"/></svg>
+    <div><b>Gianni Corvasce<br>Restoration</b></div>
   </div>
-  <div class="f-bottom wrap">Mockup built by Parra Marketing Solutions &middot; not yet the live site of Gianni Corvasce Restoration &middot; gallery and before/after photos are Gianni's own finished-work photos, already public on his Yelp/Google listings &middot; a headshot and two more before/after pairs are still placeholders pending photos from Gianni directly</div>
+  <div class="f-mid">
+    <p>ActivSpace, 2703 Seventh St, Suite 151, Berkeley, CA 94710</p>
+    <p><a href="tel:+15103254552" class="num">(510) 325-4552</a> &middot; <a href="mailto:giannicorvasce@yahoo.com">giannicorvasce@yahoo.com</a></p>
+  </div>
+  <p class="credit">Concept design by <a href="https://parra.solutions">Parra Marketing Solutions</a></p>
 </footer>
 
+<nav class="callbar" id="callbar" aria-label="Call or email Gianni">
+  <a class="c" href="tel:+15103254552"><svg aria-hidden="true"><use href="#i-phone"/></svg>Call Gianni</a>
+  <a class="e" href="mailto:giannicorvasce@yahoo.com?subject=Restoration%20question"><svg aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+</nav>
+
 <script>
-  const hb = document.getElementById('hamburger');
-  const nl = document.getElementById('navLinks');
-  hb.addEventListener('click', () => {
-    const open = nl.classList.toggle('open');
-    hb.setAttribute('aria-expanded', open);
+/* fine grain, generated once (seeded so every load looks the same) */
+(function(){
+  var c=document.createElement('canvas'),s=160;c.width=c.height=s;
+  var x=c.getContext('2d'),d=x.createImageData(s,s),seed=7;
+  function r(){seed=(seed*16807)%2147483647;return seed/2147483647;}
+  for(var i=0;i<d.data.length;i+=4){var v=r()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=r()<.5?10:4;}
+  x.putImageData(d,0,0);
+  document.documentElement.style.setProperty('--noise','url('+c.toDataURL()+')');
+})();
+
+/* today's hours, in Berkeley time */
+(function(){
+  var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date());
+  var get=function(t){var p=parts.find(function(q){return q.type===t});return p?p.value:''};
+  var day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(get('weekday'));
+  var h=(+get('hour'))%24,m=+get('minute'),mins=h*60+m;
+  var weekday=day>=1&&day<=5,open=weekday&&mins>=540&&mins<1020;
+  var li=document.querySelector('#hours li[data-day="'+day+'"]');
+  if(li){li.classList.add('today');li.setAttribute('aria-current','date');li.querySelector('.d').insertAdjacentHTML('beforeend','<span class="sr-only"> (today)</span>');}
+  var note=document.getElementById('hoursNote'),board=document.getElementById('boardToday');
+  var msg;
+  if(open){msg='Open now until 5 pm. Call ahead, Gianni may be out on a job.';}
+  else if(weekday&&mins<540){msg='Opens today at 9 am.';}
+  else{var next=(day===5||day===6)?'Monday':(day===0?'Monday':'tomorrow');msg='Closed now. Opens '+next+' at 9 am.';}
+  if(note)note.textContent=msg+' Monday to Friday, 9 am to 5 pm.';
+  if(board)board.innerHTML='<span class="dot'+(open?' open':'')+'" aria-hidden="true"></span><b>'+(open?'Open today':'Closed now')+'</b> &middot; Mon to Fri, 9 am to 5 pm';
+})();
+
+/* context-aware nav: swap the ink when a light section sits under the bar */
+(function(){
+  var R=document.documentElement;function sc(){R.classList.toggle('scrolled',scrollY>40)}addEventListener('scroll',sc,{passive:true});sc();
+  var secs=document.querySelectorAll('[data-ground]'),root=document.documentElement;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){root.classList.toggle('on-light',e.target.dataset.ground==='light');}});},{rootMargin:'-36px 0px -92% 0px'});
+  secs.forEach(function(s){io.observe(s)});
+})();
+
+/* phone call bar: show after the hero, hide at the visit section */
+(function(){
+  var bar=document.getElementById('callbar'),heroGone=false,atVisit=false;
+  function set(){bar.classList.toggle('show',heroGone&&!atVisit)}
+  new IntersectionObserver(function(e){heroGone=!e[0].isIntersecting;set()}).observe(document.querySelector('.hero .actions'));
+  new IntersectionObserver(function(e){atVisit=e[0].isIntersecting;set()},{rootMargin:'0px 0px -30% 0px'}).observe(document.getElementById('visit'));
+})();
+
+/* the work list: each row flashes its own photo (hover or keyboard focus), desktop only */
+(function(){
+  var imgs=document.querySelectorAll('#peek img'),cap=document.getElementById('peekCap');
+  var names=['Extension dining table','Secretary desk','Tansu-style chest','Art deco cabinet and side table','Round coffee table'];
+  function show(i){imgs.forEach(function(im,k){im.classList.toggle('on',k===i)});cap.textContent=names[i];}
+  document.querySelectorAll('#workList li[data-peek]').forEach(function(li){
+    var i=+li.dataset.peek;
+    li.addEventListener('pointerenter',function(){show(i)});
+    li.addEventListener('focusin',function(){show(i)});
   });
-  nl.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    nl.classList.remove('open');
-    hb.setAttribute('aria-expanded', 'false');
-  }));
-
-  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
-    }, { threshold: 0.12 });
-    document.querySelectorAll('.reveal').forEach(s => io.observe(s));
-  } else {
-    document.querySelectorAll('.reveal').forEach(s => s.classList.add('in-view'));
-  }
-
+})();
 </script>
-
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script>
+/* signature: the lacquer pass. Scrolling wipes the new finish across the old one, on a slant like a brush pass */
+(function(){
+  if(!window.gsap||!window.ScrollTrigger)return;
+  gsap.registerPlugin(ScrollTrigger);
+  var sec=document.getElementById('before-after'),frame=document.getElementById('baFrame');
+  var after=frame.querySelector('.ba-after'),edge=frame.querySelector('.ba-edge');
+  var tBefore=frame.querySelector('.ba-before .tag'),tAfter=after.querySelector('.tag');
+  var mm=gsap.matchMedia();
+  function build(pin){
+    sec.classList.add('is-anim');
+    var tl=gsap.timeline({scrollTrigger:pin?
+      {trigger:sec,start:'top top',end:'+=140%',pin:true,scrub:.6,invalidateOnRefresh:true}:
+      {trigger:frame,start:'top 70%',end:'bottom 30%',scrub:.6,invalidateOnRefresh:true}});
+    tl.fromTo(after,{clipPath:'polygon(0% 0%, 0% 0%, -14% 100%, -14% 100%)'},{clipPath:'polygon(0% 0%, 114% 0%, 100% 100%, -14% 100%)',ease:'none',duration:1},0)
+      .fromTo(edge,{x:0,rotation:7.9,opacity:1},{x:function(){return frame.offsetWidth*1.07},ease:'none',duration:1},0)
+      .to(edge,{opacity:0,duration:.08},.92)
+      .fromTo(tAfter,{opacity:0},{opacity:1,duration:.15},.75)
+      .to(tBefore,{opacity:0,duration:.08},.02);
+    return function(){sec.classList.remove('is-anim');gsap.set([after,edge,tAfter,tBefore],{clearProps:'all'});};
+  }
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 901px)',function(){return build(true)});
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 900px)',function(){return build(false)});
+  /* depth moment: the chair turns in 3D as the hero scrolls away, its contact shadow narrows with it */
+  var chair=document.querySelector('.chair3d img'),shadow=document.querySelector('.chair-shadow');
+  function turn(deg,lift){
+    var tl=gsap.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:.8}});
+    tl.fromTo(chair,{rotationY:-14,rotationX:4},{rotationY:deg,rotationX:-2,y:-lift,ease:'none'},0)
+      .fromTo(shadow,{scaleX:1,opacity:.9},{scaleX:.62,opacity:.55,ease:'none'},0);
+  }
+  mm.add('(prefers-reduced-motion: no-preference) and (min-width: 901px)',function(){turn(46,24)});
+  mm.add('(prefers-reduced-motion: no-preference) and (max-width: 900px)',function(){turn(24,10)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){ScrollTrigger.refresh()});
+})();
+</script>
+<script>
+/* gallery tilt for mouse users only: transform only, one rAF per move */
+(function(){
+  if(!matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches)return;
+  document.querySelectorAll('.plate').forEach(function(f){
+    var img=f.querySelector('img'),raf=0,px=0,py=0;
+    f.addEventListener('pointermove',function(e){var r=f.getBoundingClientRect();px=(e.clientX-r.left)/r.width-.5;py=(e.clientY-r.top)/r.height-.5;f.classList.add('tilting');
+      if(!raf)raf=requestAnimationFrame(function(){raf=0;img.style.transform='rotateX('+(-py*9).toFixed(2)+'deg) rotateY('+(px*11).toFixed(2)+'deg) translateZ(14px)';});});
+    f.addEventListener('pointerleave',function(){f.classList.remove('tilting');img.style.transform='';});
+  });
+})();
+</script>
+<script type="module">
+const el=document.getElementById('map');
+new IntersectionObserver(async([e],io)=>{
+  if(!e.isIntersecting)return; io.disconnect();
+  try{
+    const {Map,Marker}=await import('https://cdn.jsdelivr.net/npm/maplibre-gl@6.19.0/dist/maplibre-gl.mjs');
+    const c=[+el.dataset.lng,+el.dataset.lat];
+    const map=new Map({container:el,style:'https://tiles.openfreemap.org/styles/dark',center:c,zoom:15.2,interactive:false,attributionControl:{compact:true}});
+    map.on('styleimagemissing',ev=>{if(!map.hasImage(ev.id))map.addImage(ev.id,{width:1,height:1,data:new Uint8Array(4)});});
+    new Marker({color:'#c9a052'}).setLngLat(c).addTo(map);
+    map.on('load',()=>{const at=el.querySelector('.maplibregl-ctrl-attrib');if(at)at.classList.remove('maplibregl-compact-show');});
+    map.on('idle',()=>el.dataset.ready='1');
+  }catch(err){el.dataset.ready='1';}
+},{rootMargin:'400px'}).observe(el);
+</script>
 </body>
 </html>
